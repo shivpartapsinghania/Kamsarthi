@@ -132,7 +132,11 @@ export function createKaamSaathiServer(options?: {
   // --- SECURE WEBSOCKET REAL-TIME NOTIFICATION ENGINE ---
   // Bound WebSocket memory/connection exposure. Clients should exchange small
   // control messages only; application data is fetched through authenticated APIs.
-  const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 16 * 1024, perMessageDeflate: false });
+  const wss = new WebSocketServer({
+    noServer: true,
+    maxPayload: 16 * 1024,
+    perMessageDeflate: false,
+  });
   const wsClients = new Map<string, Set<WebSocket>>();
   const wsIpConnections = new Map<string, number>();
   const MAX_WS_CONNECTIONS_PER_IP = 20;
@@ -149,6 +153,44 @@ export function createKaamSaathiServer(options?: {
       try { return new URL(value).origin; } catch { return ''; }
     })
     .filter(Boolean));
+
+  // Validate browser origins before completing the WebSocket handshake.
+  server.on('upgrade', (req, socket, head) => {
+    let pathname = '';
+    try {
+      pathname = new URL(req.url || '/', 'http://localhost').pathname;
+    } catch {
+      socket.destroy();
+      return;
+    }
+
+    if (pathname !== '/ws') {
+      socket.destroy();
+      return;
+    }
+
+    const origin = req.headers.origin;
+    if (origin) {
+      let normalizedOrigin = '';
+      try {
+        normalizedOrigin = new URL(origin).origin;
+      } catch {
+        socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
+        // socket.end() gracefully closes after sending the 403 response.
+        return;
+      }
+
+      if (!allowedWebSocketOrigins.has(normalizedOrigin)) {
+        socket.end('HTTP/1.1 403 Forbidden\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
+        // socket.end() gracefully closes after sending the 403 response.
+        return;
+      }
+    }
+
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      wss.emit('connection', ws, req);
+    });
+  });
 
   async function bindSocketToUser(ws: WebSocket, userId: string) {
     if (!wsClients.has(userId)) {
