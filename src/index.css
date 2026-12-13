@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --ks-forest: #124C3B;
+    --ks-forest-deep: #0C362A;
+    --ks-forest-tint: #E9F2EE;
+    --ks-ivory: #F8F8F2;
+    --ks-ivory-muted: #EFF0E8;
+    --ks-teal: #0D9488;
+    --ks-saffron: #F2B544;
+    --ks-saffron-deep: #B57A12;
+    --ks-charcoal: #202B28;
+    --ks-muted: #53615C;
+    --ks-surface: #FFFFFF;
+    --ks-border: #E7EBE5;
+
+    --font-display: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Kannada', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'DM Sans', 'Noto Sans Devanagari', 'Noto Sans Kannada', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ks-ivory);
+    color: var(--ks-charcoal);
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--ks-ivory);
+    color: var(--ks-charcoal);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Compositor-only motion primitives */
+@keyframes ksFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ksFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes ksOrbBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes ksOrbWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ksSkeletonShimmer {
+  0% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes ksQrFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ksQrPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+}
+
+.ks-animate-fade-up {
+  animation: ksFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ks-animate-float {
+  animation: ksFloatSlow 5.5s ease-in-out infinite;
+}
+
+.ks-orb-breathe {
+  animation: ksOrbBreathe 3.2s ease-in-out infinite;
+}
+
+.ks-orb-wave {
+  animation: ksOrbWave 0.75s ease-in-out infinite;
+}
+
+.ks-skeleton {
+  animation: ksSkeletonShimmer 1.4s ease-in-out infinite;
+  background-color: #E7EBE5;
+}
+
+.ks-qr-fade-in {
+  animation: ksQrFadeIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ks-qr-pulse {
+  animation: ksQrPulse 900ms ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ks-animate-fade-up,
+  .ks-animate-float,
+  .ks-orb-breathe,
+  .ks-orb-wave,
+  .ks-skeleton,
+  .ks-qr-fade-in,
+  .ks-qr-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}

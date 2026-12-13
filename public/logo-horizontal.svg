@@ -1,0 +1,9 @@
+<svg width="360" height="80" viewBox="0 0 360 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="8" width="64" height="64" rx="16" fill="#124C3B" stroke="#0C362A" stroke-width="2" />
+  <path d="M23 54C23 41.5 31.5 34 44 34C48.5 34 52 35.5 54.5 38" stroke="#2DD4BF" stroke-width="4.4" stroke-linecap="round" />
+  <path d="M28 57L38 38L51 51" stroke="#F8F8F2" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M42 32L53 27L51 37" stroke="#F2B544" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="38" cy="28.5" r="4.6" fill="#F2B544" />
+  <text x="88" y="44" fill="#202B28" font-family="Plus Jakarta Sans, DM Sans, system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.6">KaamSaathi <tspan fill="#0D9488">AI</tspan></text>
+  <text x="89" y="62" fill="#53615C" font-family="DM Sans, system-ui, sans-serif" font-size="11.5" font-weight="600">Every Skill. Every Opportunity. One Ecosystem.</text>
+</svg>

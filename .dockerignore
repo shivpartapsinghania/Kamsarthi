@@ -1,0 +1,12 @@
+node_modules/
+dist/
+server.js
+.data/
+uploads/
+.backups/
+coverage/
+.git/
+.env*
+!.env.example
+*.log
+.DS_Store
